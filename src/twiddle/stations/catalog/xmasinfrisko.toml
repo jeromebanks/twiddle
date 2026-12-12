@@ -1,0 +1,7 @@
+name  = "Xmas in Frisko"
+url   = "http://ice1.somafm.com/xmasinfrisko-128-mp3"
+blurb = "SomaFM, San Francisco -- eclectic holiday mix, not for the easily offended"
+tags  = ["XMas", "somafm"]
+fetch = "somafm"
+# The 512px api.somafm.com logo 404s for this channel (2026-12-12); the site's 400px one is square.
+logo  = "https://somafm.com/logos/400/xmasinfrisko400.jpg"

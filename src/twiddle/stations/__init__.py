@@ -37,7 +37,7 @@ from .titles import lookup_name
 
 __all__ = [
     "STATIONS", "TAGS", "SPOTIFY", "LAST_SOURCE_FILE", "NowPlaying", "Station",
-    "CatalogError", "load_catalog", "with_tag", "tag_counts", "remember", "last_source",
+    "CatalogError", "load_catalog", "canonical_tag", "with_tag", "tag_counts", "remember", "last_source",
     "icy_title", "parse_icy", "split_title", "tidy_title", "lookup_name", "parse_spinitron",
     "parse_spinitron_spins", "bigger_art", "parse_radiofrance", "parse_kqed_schedule",
     "kqed_slot", "kqed_row",
@@ -51,6 +51,13 @@ LAST_SOURCE_FILE = Path.home() / ".cache" / "twiddle-last-station"
 SPOTIFY = "spotify"
 
 STATIONS: dict[str, Station] = load_catalog()
+
+
+def canonical_tag(tag: str | None) -> str | None:
+    """A tag as typed, in the vocabulary's spelling (`xmas` -> `XMas`); unknown ones unchanged."""
+    if not tag:
+        return tag
+    return next((t for t in TAGS if t.casefold() == tag.casefold()), tag)
 
 
 def with_tag(tag: str | None, stations=None) -> list[Station]:

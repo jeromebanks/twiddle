@@ -1,0 +1,6 @@
+name  = "Jolly Ol' Soul"
+url   = "http://ice1.somafm.com/jollysoul-128-mp3"
+blurb = "SomaFM, San Francisco -- vintage soul holiday broadcast"
+tags  = ["XMas", "somafm"]
+fetch = "somafm"
+logo  = "https://api.somafm.com/logos/512/jollysoul512.png"

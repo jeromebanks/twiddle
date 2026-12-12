@@ -31,4 +31,5 @@ TAGS: dict[str, str] = {
     "games": "video game music: soundtracks, remixes, chiptune, demoscene",
     "80s": "mostly music from the 1980s: synthpop, new wave, hits",
     "90s": "mostly music from the 1990s: alternative, pop, eurodance",
+    "XMas": "Christmas / holiday music",
 }

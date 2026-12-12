@@ -17,7 +17,7 @@ from .control_cli import emit, fail
 
 
 def _tag_arg(args) -> str | None:
-    tag = getattr(args, "tag", None)
+    tag = stations.canonical_tag(getattr(args, "tag", None))
     if tag and tag != "all" and tag not in stations.TAGS:
         raise SystemExit(f"twiddle: unknown tag {tag!r}; see `twiddle stations tags`")
     return tag
