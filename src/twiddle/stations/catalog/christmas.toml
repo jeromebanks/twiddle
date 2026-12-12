@@ -1,0 +1,6 @@
+name  = "Christmas Lounge"
+url   = "http://ice1.somafm.com/christmas-128-mp3"
+blurb = "SomaFM, San Francisco -- chilled holiday grooves and classic winter lounge"
+tags  = ["XMas", "somafm"]
+fetch = "somafm"
+logo  = "https://api.somafm.com/logos/512/christmas512.png"

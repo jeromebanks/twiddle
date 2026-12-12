@@ -88,3 +88,12 @@ def test_an_unknown_title_shape_fails_strictly(tmp_path):
     _write(tmp_path, "badtitles", GOOD + 'fetch_args = ["artist-song"]\n')
     with pytest.raises(model.CatalogError, match="badtitles.toml.*table"):
         model.load_catalog(tmp_path, strict=True)
+
+
+def test_tag_typed_in_any_case_finds_its_spelling():
+    assert stations.canonical_tag("xmas") == stations.canonical_tag("XMAS") == "XMas"
+    assert stations.canonical_tag("indie") == "indie"
+    assert stations.canonical_tag("polka") == "polka"  # unknown: left for the caller to refuse
+    assert stations.canonical_tag(None) is None
+    xmas = stations.with_tag(stations.canonical_tag("xmas"))
+    assert {"christmas", "deptstore", "xmasrocks", "jollysoul", "xmasinfrisko"} <= {s.key for s in xmas}

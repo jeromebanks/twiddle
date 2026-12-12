@@ -9,13 +9,13 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 
 from ..control_cli import emit
-from ..stations import TAGS, with_tag
+from ..stations import TAGS, canonical_tag, with_tag
 from . import state
 
 
 def _tag(args) -> str | None:
     # `dial list --tag` or `dial --tag … list`: either spelling narrows it.
-    tag = getattr(args, "list_tag", None) or getattr(args, "tag", None)
+    tag = canonical_tag(getattr(args, "list_tag", None) or getattr(args, "tag", None))
     if tag and tag != "all" and tag not in TAGS:
         raise SystemExit(f"twiddle: unknown tag {tag!r}; see `twiddle stations tags`")
     return tag
